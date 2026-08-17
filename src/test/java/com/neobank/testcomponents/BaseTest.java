@@ -25,7 +25,7 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Parameters;
+
 
 import com.neobank.pageobjects.LoginPage;
 
@@ -90,7 +90,7 @@ public class BaseTest {
 					options.addArguments("headless");
 				}
 				driver = new ChromeDriver(options);
-			} 
+			}   
 			else 
 				if (browserName.contains("edge"))
 			{
@@ -156,6 +156,6 @@ public class BaseTest {
 
 	public String getRandomString() {
 		return RandomStringUtils.randomAlphabetic(6);
-	}
+	} 
 
 }
