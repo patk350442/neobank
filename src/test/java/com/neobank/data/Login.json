@@ -1,0 +1,15 @@
+[
+	{
+		"userName" : "AutomationUser1",
+		"password" : "AutomationUser1",
+		"expected" : "success"
+		
+	},
+	
+	{
+		"userName" : "InvalidUser1",
+		"password" : "InvalidUser1",
+		"expected" : "fail"
+				
+	}
+]

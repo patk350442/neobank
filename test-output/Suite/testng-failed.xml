@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Suite]" guice-stage="DEVELOPMENT">
+  <parameter name="environment" value="https://parabank.parasoft.com/"/>
+  <parameter name="accountType" value="SAVINGS"/>
+  <listeners>
+    <listener class-name="com.neobank.testcomponents.Listeners"/>
+  </listeners>
+  <test thread-count="5" name="Neobank Tests(failed)">
+    <classes>
+      <class name="com.neobank.tests.LoginTest">
+        <methods>
+          <include name="verifyLogin" invocation-numbers="1"/>
+          <include name="tearDown"/>
+          <include name="launchApplication"/>
+        </methods>
+      </class> <!-- com.neobank.tests.LoginTest -->
+    </classes>
+  </test> <!-- Neobank Tests(failed) -->
+</suite> <!-- Failed suite [Suite] -->
