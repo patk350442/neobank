@@ -23,8 +23,9 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeMethod;
-
+import org.testng.annotations.BeforeSuite;
 
 import com.neobank.pageobjects.LoginPage;
 
@@ -151,6 +152,43 @@ public class BaseTest {
 		File src=((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
 		FileUtils.copyFile(src,new File(System.getProperty("user.dir")+"//reports//"+testCaseName+".png") );
 		return System.getProperty("user.dir")+"//reports//"+testCaseName+".png";
+	}
+	@BeforeSuite
+	public void startDockerGrid() throws IOException, InterruptedException
+	{
+		Process process = Runtime.getRuntime().exec("cmd /c Start_DockerGrid.bat");
+       Thread.sleep(10000);
+		// process.waitFor(); 
+		/*    
+		
+		  int retries = 0; 
+		  boolean isHubReady = false; 
+		  while (!isHubReady && retries <10)
+		  {
+			  Thread.sleep(2000);
+			  URL url = new URL("http://localhost:4444/wd/hub/status");
+			  HttpURLConnection conn = (HttpURLConnection) url.openConnection(); 
+			  conn.setRequestMethod("GET");
+			  isHubReady= conn.getResponseCode() == 200; 
+			  retries++;
+		  }
+		
+		
+        int retries = 0;
+        while (!isHubReady() && retries < 10) {
+            Thread.sleep(2000);
+            retries++;
+        }
+        */
+        
+		 
+	}
+	
+	@AfterSuite
+	public void stopDockerGrid() throws IOException, InterruptedException
+	{
+		Process process = Runtime.getRuntime().exec("cmd /c Stop_DockerGrid.bat");
+        process.waitFor();
 	}
 
 	public String getRandomString() {
