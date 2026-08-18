@@ -7,7 +7,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 import com.neobank.abstractcomponents.AbstractComponent;
-
+ 
 public class NewAccountPage extends AbstractComponent {
 
 	WebDriver driver;
