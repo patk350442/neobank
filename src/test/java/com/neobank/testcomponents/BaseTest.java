@@ -53,7 +53,7 @@ public class BaseTest {
 					options.addArguments("headless");
 				}
 				options.setPlatformName(prop.getProperty("os"));
-				 driver=new RemoteWebDriver(new URI("http://localhost:4444/wd/hub").toURL(),options);		
+				 driver=new RemoteWebDriver(new URI("http://localhost:4444").toURL(),options);		
 			}
 			else
 				if(browserName.contains("edge"))
@@ -156,8 +156,10 @@ public class BaseTest {
 	@BeforeSuite
 	public void startDockerGrid() throws IOException, InterruptedException
 	{
+		System.out.println("inside @BeforeSuite");
 		Process process = Runtime.getRuntime().exec("cmd /c Start_DockerGrid.bat");
-       Thread.sleep(10000);
+       Thread.sleep(12000);
+       System.out.println("outside @BeforeSuite");
 		// process.waitFor(); 
 		/*    
 		
